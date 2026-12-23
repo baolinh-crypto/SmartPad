@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quản trị thử nghiệm SmartPad</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#B5523B}a:hover{color:#8E3B27}
+</style>
+</helmet>
+<div style="background: #F4EFE6; font-family: 'Be Vietnam Pro', Arial, sans-serif; color: #1F3A44; min-height: 100vh; display: flex; flex-wrap: wrap">
+
+<aside style="flex: 1 1 220px; max-width: 260px; background: #1F3A44; color: #C9DCD9; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box">
+<span style="font-size: 20px; font-weight: 700; color: #FBF7F0; padding: 0 10px 18px">Smart<span style="color: #E9A08C">Pad</span> Admin</span>
+<a href="Admin.dc.html" style="text-decoration: none; color: #FBF7F0; background: #2E5460; padding: 11px 12px; border-radius: 10px; font-size: 14px; font-weight: 600">Tổng quan thử nghiệm</a>
+<a href="Accounts.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Tài khoản</a>
+<a href="Devices.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Gia đình &amp; đệm</a>
+<a href="Events.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Nhật ký sự kiện</a>
+<a href="Signups.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Đăng ký dùng thử</a>
+<a href="Survey.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Khảo sát</a>
+<a href="Partners.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Đối tác &amp; tích hợp</a>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">Tổng quan thử nghiệm · Tuần 7–8</h1>
+<span style="font-size: 13px; color: #5E6A70">5 gia đình · 14 / 20 phiên đã hoàn thành · số liệu minh họa</span>
+</div>
+<div style="display: flex; gap: 10px">
+<button style="font-family: inherit; font-size: 14px; padding: 10px 16px; border-radius: 10px; border: 1px solid #CFC6B8; background: #FFFDF9; color: #1F3A44">7 ngày qua ▾</button>
+<button style="font-family: inherit; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 10px; border: none; background: #B5523B; color: #FFF8F3">Xuất CSV</button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px">
+<div style="background: #FFFDF9; border: 1px solid #E2D8C8; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E6A70">Nhận ra lượt dồn tải kéo dài</span><span style="font-size: 28px; font-weight: 700">18 / 20</span><span style="font-size: 12px; font-weight: 600; color: #17695F">Đạt mục tiêu ≥ 18/20</span></div>
+<div style="background: #FFFDF9; border: 1px solid #E2D8C8; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E6A70">Báo nhầm khi nghiêng ngắn</span><span style="font-size: 28px; font-weight: 700">3 / 20</span><span style="font-size: 12px; font-weight: 600; color: #8E3B27">Chưa đạt: mục tiêu ≤ 2/20</span></div>
+<div style="background: #FFFDF9; border: 1px solid #E2D8C8; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E6A70">Trẻ tự chỉnh sau rung đầu</span><span style="font-size: 28px; font-weight: 700">76%</span><span style="font-size: 12px; color: #5E6A70">trên 112 lời nhắc hợp lệ</span></div>
+<div style="background: #FFFDF9; border: 1px solid #E2D8C8; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E6A70">Độ trễ thông báo (trung vị)</span><span style="font-size: 28px; font-weight: 700">2,4 giây</span><span style="font-size: 12px; color: #5E6A70">4 thông báo đến trễ &gt; 10 giây</span></div>
+</div>
+
+<div style="background: #FFFDF9; border: 1px solid #E2D8C8; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px">
+<span style="font-size: 16px; font-weight: 700">Gia đình thử nghiệm</span>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5E6A70">Tìm<input type="text" placeholder="Mã gia đình, mã đệm" style="font-family: inherit; font-size: 13px; padding: 8px 12px; border: 1px solid #CFC6B8; border-radius: 10px; background: #FBF7F0; width: 200px"></label>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px">
+<thead><tr style="text-align: left; color: #5E6A70; font-size: 12px"><th style="padding: 10px 8px; border-bottom: 1px solid #E2D8C8">Mã gia đình</th><th style="padding: 10px 8px; border-bottom: 1px solid #E2D8C8">Tuổi trẻ</th><th style="padding: 10px 8px; border-bottom: 1px solid #E2D8C8">Mã đệm</th><th style="padding: 10px 8px; border-bottom: 1px solid #E2D8C8">Phiên</th><th style="padding: 10px 8px; border-bottom: 1px solid #E2D8C8">Tự chỉnh</th><th style="padding: 10px 8px; border-bottom: 1px solid #E2D8C8">Báo nhầm/giờ</th><th style="padding: 10px 8px; border-bottom: 1px solid #E2D8C8">Trạng thái</th></tr></thead>
+<tbody>
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA; font-weight: 600">GD-01</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">8</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">SP-0421</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">4 / 4</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">82%</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">0,5</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><span style="font-size: 12px; font-weight: 600; background: #E4F1EF; color: #17695F; padding: 4px 10px; border-radius: 999px">Hoàn thành</span></td></tr>
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA; font-weight: 600">GD-02</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">6</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">SP-0422</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">3 / 4</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">64%</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">1,2</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><span style="font-size: 12px; font-weight: 600; background: #E7EEF6; color: #2F557E; padding: 4px 10px; border-radius: 999px">Đang thử</span></td></tr>
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA; font-weight: 600">GD-03</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">9</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">SP-0423</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">4 / 4</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">88%</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">0,3</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><span style="font-size: 12px; font-weight: 600; background: #E4F1EF; color: #17695F; padding: 4px 10px; border-radius: 999px">Hoàn thành</span></td></tr>
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA; font-weight: 600">GD-04</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">7</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">SP-0424</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">2 / 4</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">70%</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">0,8</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><span style="font-size: 12px; font-weight: 600; background: #F7E1D9; color: #8E3B27; padding: 4px 10px; border-radius: 999px">Đệm offline</span></td></tr>
+<tr><td style="padding: 12px 8px; font-weight: 600">GD-05</td><td style="padding: 12px 8px">10</td><td style="padding: 12px 8px">SP-0425</td><td style="padding: 12px 8px">1 / 4</td><td style="padding: 12px 8px">—</td><td style="padding: 12px 8px">—</td><td style="padding: 12px 8px"><span style="font-size: 12px; font-weight: 600; background: #E7EEF6; color: #2F557E; padding: 4px 10px; border-radius: 999px">Đang thử</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

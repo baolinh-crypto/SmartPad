@@ -4,17 +4,35 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { StatusBar } from "expo-status-bar";
 import { onAuthStateChanged } from "firebase/auth";
+import {
+  useFonts,
+  BeVietnamPro_400Regular,
+  BeVietnamPro_500Medium,
+  BeVietnamPro_600SemiBold,
+  BeVietnamPro_700Bold,
+} from "@expo-google-fonts/be-vietnam-pro";
 import { auth } from "./firebase";
 import { colors } from "./src/theme";
 import LoginScreen from "./src/screens/LoginScreen";
 import RegisterScreen from "./src/screens/RegisterScreen";
 import MainTabs from "./src/navigation/MainTabs";
+import ProfileScreen from "./src/screens/ProfileScreen";
+import PairScreen from "./src/screens/PairScreen";
+import TeenScreen from "./src/screens/TeenScreen";
+import { FamilyProvider } from "./src/data/FamilyContext";
 
 const Stack = createNativeStackNavigator();
 
 export default function App() {
   const [user, setUser] = useState(null);
   const [checking, setChecking] = useState(true);
+  // Nạp font Be Vietnam Pro (tên font ở đây khớp với fonts trong theme.js)
+  const [fontsLoaded, fontError] = useFonts({
+    BeVietnamPro_400Regular,
+    BeVietnamPro_500Medium,
+    BeVietnamPro_600SemiBold,
+    BeVietnamPro_700Bold,
+  });
 
   useEffect(() => {
     // Firebase báo mỗi khi đăng nhập / đăng xuất
@@ -25,7 +43,8 @@ export default function App() {
     return unsubscribe;
   }, []);
 
-  if (checking) {
+  // Chờ kiểm tra đăng nhập và nạp font xong (nạp font lỗi thì vẫn chạy với font mặc định)
+  if (checking || (!fontsLoaded && !fontError)) {
     return (
       <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: colors.cream }}>
         <ActivityIndicator size="large" color={colors.rust} />
@@ -35,17 +54,26 @@ export default function App() {
 
   return (
     <NavigationContainer>
-      <StatusBar style={user ? "dark" : "light"} />
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
-        {user ? (
-          <Stack.Screen name="Main" component={MainTabs} />
-        ) : (
-          <>
-            <Stack.Screen name="Login" component={LoginScreen} />
-            <Stack.Screen name="Register" component={RegisterScreen} />
-          </>
-        )}
-      </Stack.Navigator>
+      {/* Mặc định chữ tối; màn nào cần khác (vd. Login) sẽ tự đặt lại */}
+      <StatusBar style="dark" />
+      {user ? (
+        // Đã đăng nhập: FamilyProvider mở kết nối dữ liệu gia đình, chia sẻ cho mọi màn bên trong.
+        // key = uid: đổi tài khoản thì tạo lại từ đầu, không lẫn dữ liệu tài khoản cũ.
+        <FamilyProvider key={user.uid}>
+          <Stack.Navigator screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="Main" component={MainTabs} />
+            {/* Các màn mở toàn màn hình (không có thanh tab) */}
+            <Stack.Screen name="Profile" component={ProfileScreen} />
+            <Stack.Screen name="Pair" component={PairScreen} />
+            <Stack.Screen name="Teen" component={TeenScreen} />
+          </Stack.Navigator>
+        </FamilyProvider>
+      ) : (
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="Login" component={LoginScreen} />
+          <Stack.Screen name="Register" component={RegisterScreen} />
+        </Stack.Navigator>
+      )}
     </NavigationContainer>
   );
 }

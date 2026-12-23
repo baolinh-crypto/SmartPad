@@ -1,11 +1,16 @@
+// Màn này không có trong thiết kế: làm theo cùng phong cách với màn Đăng nhập
 import { useState } from "react";
-import { View, Text, TextInput, Pressable, ActivityIndicator, StyleSheet } from "react-native";
+import { View, Text, TextInput, Pressable, ActivityIndicator, StyleSheet, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
+import { StatusBar } from "expo-status-bar";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../firebase";
 import { authErrorMessage } from "../authErrors";
-import { colors } from "../theme";
+import { colors, text } from "../theme";
+import { BackHeader } from "../components/ui";
 
 export default function RegisterScreen({ navigation }) {
+  const insets = useSafeAreaInsets();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -28,40 +33,56 @@ export default function RegisterScreen({ navigation }) {
   }
 
   return (
-    <View style={styles.screen}>
-      <Pressable onPress={() => navigation.goBack()}>
-        <Text style={styles.back}>‹ Quay lại</Text>
-      </Pressable>
-      <Text style={styles.title}>Tạo tài khoản phụ huynh</Text>
+    // KeyboardAvoidingView + ScrollView: khi bàn phím hiện, nội dung đẩy lên/cuộn được
+    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <ScrollView
+        style={styles.flex}
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 28 }]}
+        keyboardShouldPersistTaps="handled"
+      >
+        <StatusBar style="dark" />
+        <BackHeader caption="Tạo tài khoản" onBack={() => navigation.goBack()} />
 
-      <Text style={styles.label}>Email</Text>
-      <TextInput style={styles.input} keyboardType="email-address" autoCapitalize="none" value={email} onChangeText={setEmail} />
+        <View style={{ gap: 6 }}>
+          <Text style={[text(24, "bold"), { lineHeight: 30 }]}>Tạo tài khoản phụ huynh</Text>
+          <Text style={[text(14, "regular", colors.body), { lineHeight: 20 }]}>
+            Một tài khoản dùng cho cả gia đình. Bạn sẽ thêm hồ sơ con và ghép đôi đệm sau.
+          </Text>
+        </View>
 
-      <Text style={styles.label}>Mật khẩu</Text>
-      <TextInput style={styles.input} secureTextEntry value={password} onChangeText={setPassword} />
+        <Field label="Email" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" placeholder="vd. me.linh@gmail.com" />
+        <Field label="Mật khẩu" value={password} onChangeText={setPassword} secureTextEntry placeholder="Ít nhất 6 ký tự" />
+        <Field label="Nhập lại mật khẩu" value={confirm} onChangeText={setConfirm} secureTextEntry />
 
-      <Text style={styles.label}>Nhập lại mật khẩu</Text>
-      <TextInput style={styles.input} secureTextEntry value={confirm} onChangeText={setConfirm} />
+        {error ? <Text style={text(13, "regular", "#B42318")}>{error}</Text> : null}
 
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+        <Pressable style={styles.button} onPress={handleRegister} disabled={loading}>
+          {loading ? <ActivityIndicator color={colors.onRust} /> : <Text style={text(16, "semibold", colors.onRust)}>Đăng ký</Text>}
+        </Pressable>
 
-      <Pressable style={styles.button} onPress={handleRegister} disabled={loading}>
-        {loading ? <ActivityIndicator color="#FFF8F3" /> : <Text style={styles.buttonText}>Đăng ký</Text>}
-      </Pressable>
+        <Text style={[text(11, "regular", colors.faint), { textAlign: "center", lineHeight: 16 }]}>
+          Tiếp tục nghĩa là bạn đồng ý với Điều khoản và Chính sách bảo vệ dữ liệu của trẻ.
+        </Text>
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+}
 
-      <Text style={styles.note}>Tiếp tục nghĩa là bạn đồng ý với Điều khoản và Chính sách bảo vệ dữ liệu của trẻ.</Text>
+function Field({ label, ...inputProps }) {
+  return (
+    <View style={{ gap: 6 }}>
+      <Text style={text(13, "semibold")}>{label}</Text>
+      <TextInput style={styles.input} placeholderTextColor={colors.faint} {...inputProps} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.cream, padding: 24, paddingTop: 60, gap: 6 },
-  back: { fontSize: 15, color: colors.muted, marginBottom: 12 },
-  title: { fontSize: 24, fontWeight: "700", color: colors.ink, marginBottom: 10 },
-  label: { fontSize: 13, fontWeight: "600", color: colors.ink, marginTop: 8 },
-  input: { borderWidth: 1, borderColor: "#CFC6B8", borderRadius: 14, padding: 14, fontSize: 15, backgroundColor: colors.card, color: colors.ink },
-  error: { color: "#B42318", fontSize: 13, marginTop: 6 },
-  button: { backgroundColor: colors.rust, padding: 15, borderRadius: 16, alignItems: "center", marginTop: 16 },
-  buttonText: { color: "#FFF8F3", fontSize: 16, fontWeight: "600" },
-  note: { fontSize: 12, color: colors.muted, textAlign: "center", marginTop: 14, lineHeight: 18 },
+  flex: { flex: 1, backgroundColor: colors.cream },
+  content: { flexGrow: 1, paddingHorizontal: 24, gap: 16 },
+  input: {
+    ...text(15), padding: 14, borderWidth: 1, borderColor: colors.inputBorder,
+    borderRadius: 14, backgroundColor: colors.card,
+  },
+  button: { backgroundColor: colors.rust, padding: 15, borderRadius: 16, alignItems: "center", marginTop: 4 },
 });

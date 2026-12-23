@@ -3,27 +3,28 @@ import { initializeAuth, getAuth, getReactNativePersistence } from "firebase/aut
 import { getFirestore } from "firebase/firestore";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+// Giá trị lấy từ file .env (Expo tự thay vào lúc build).
+// Phải viết đầy đủ process.env.EXPO_PUBLIC_... thì Expo mới nhận ra.
 const firebaseConfig = {
-  apiKey: "AIza...",              // ← thay bằng apiKey thật
-  authDomain: "smartpad-f4138.firebaseapp.com",
-  projectId: "smartpad-f4138",
-  storageBucket: "...",           // ← thay bằng giá trị thật
-  messagingSenderId: "...",       // ← thay bằng giá trị thật
-  appId: "...",                   // ← thay bằng giá trị thật
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
 
-// Nếu Firebase đã khởi tạo rồi (do app tải lại) thì dùng lại, không tạo mới
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-
-let authInstance;
-try {
-  authInstance = initializeAuth(app, {
-    persistence: getReactNativePersistence(AsyncStorage),
-  });
-} catch (e) {
-  // Auth đã khởi tạo từ lần chạy trước thì lấy lại
-  authInstance = getAuth(app);
+if (!firebaseConfig.apiKey) {
+  throw new Error("Thiếu cấu hình Firebase: kiểm tra file app/.env rồi chạy lại 'npx expo start -c'.");
 }
 
-export const auth = authInstance;
+// Lần đầu: tạo app + Auth có lưu đăng nhập vào AsyncStorage.
+// Khi app tải lại (Fast Refresh): app đã có sẵn, Auth cũng đã có → chỉ lấy lại.
+const isFirstInit = getApps().length === 0;
+const app = isFirstInit ? initializeApp(firebaseConfig) : getApp();
+
+export const auth = isFirstInit
+  ? initializeAuth(app, { persistence: getReactNativePersistence(AsyncStorage) })
+  : getAuth(app);
+
 export const db = getFirestore(app);

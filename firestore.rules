@@ -1,0 +1,105 @@
+rules_version = '2';
+
+// Luật bảo mật Firestore cho SmartPad.
+// Cách áp dụng: Firebase Console > Firestore Database > Rules > dán toàn bộ file này > Publish.
+//
+// Cấu trúc dữ liệu:
+//   users/{uid}                        hồ sơ phụ huynh (parentName, plan, status, familyCode...)
+//   users/{uid}/children/{childId}     hồ sơ con (name, age, group, padId, settings, reward)
+//   pads/{padId}                       đệm (ownerId = uid phụ huynh, features, current, baseline, settings, command)
+//   pads/{padId}/events/{eventId}      sự kiện: bad_posture, break, session_start, session_end, missed
+//   admins/{uid}                       ai là nhóm dự án: { role: "admin" | "member" } (tạo tay trong Console)
+//   signups/{id}                       form đăng ký dùng thử trên trang giới thiệu
+//   surveys/{id}                       phiếu khảo sát sau dùng thử
+//   partners/{id}                      đối tác B2B (chỉ nhóm dự án)
+//   config/{docId}                     cấu hình chung: câu hỏi khảo sát, tích hợp...
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    // Nhóm dự án (admin hoặc member): xem được dữ liệu thử nghiệm trên trang quản trị
+    function isStaff() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    // Chỉ admin mới sửa được tài khoản, đệm, đối tác...
+    function isAdmin() {
+      return isStaff() && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == "admin";
+    }
+    function ownsPad(padId) {
+      return get(/databases/$(database)/documents/pads/$(padId)).data.ownerId == request.auth.uid;
+    }
+
+    // ---------- Phụ huynh ----------
+    match /users/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isStaff();
+      // Phụ huynh tự sửa hồ sơ, nhưng không tự đổi gói / trạng thái khóa
+      allow create: if signedIn() && request.auth.uid == uid;
+      allow update: if (signedIn() && request.auth.uid == uid
+                        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(["plan", "status"]))
+                    || isAdmin();
+      allow delete: if isAdmin();
+
+      match /children/{childId} {
+        allow read: if (signedIn() && request.auth.uid == uid) || isStaff();
+        allow write: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      }
+    }
+
+    // ---------- Đệm ----------
+    match /pads/{padId} {
+      // resource == null: cho phép kiểm tra "đệm này đã tồn tại chưa" trước khi tạo / ghép đôi
+      allow read: if (signedIn() && (resource == null || resource.data.ownerId == request.auth.uid)) || isStaff();
+      allow create: if (signedIn() && request.resource.data.ownerId == request.auth.uid) || isAdmin();
+      // Chủ đệm không được đổi chủ sở hữu; admin thì được (gán sang gia đình khác)
+      allow update: if (signedIn()
+                        && resource.data.ownerId == request.auth.uid
+                        && request.resource.data.ownerId == request.auth.uid)
+                    || isAdmin();
+      allow delete: if (signedIn() && resource.data.ownerId == request.auth.uid) || isAdmin();
+
+      match /events/{eventId} {
+        allow read: if (signedIn() && ownsPad(padId)) || isStaff();
+        // Đệm (đăng nhập bằng tài khoản chủ) ghi sự kiện; nhóm dự án gán nhãn / thêm sự kiện bỏ sót
+        allow write: if (signedIn() && ownsPad(padId)) || isStaff();
+      }
+    }
+
+    // Trang quản trị đọc sự kiện của mọi đệm cùng lúc (collection group query)
+    match /{path=**}/events/{eventId} {
+      allow read: if isStaff();
+    }
+
+    // ---------- Trang quản trị & trang giới thiệu ----------
+    match /admins/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isStaff();
+      allow write: if isAdmin();
+    }
+
+    match /signups/{id} {
+      // Ai cũng gửi được form đăng ký (không cần đăng nhập), nhưng chỉ đúng các trường cho phép
+      allow create: if request.resource.data.keys().hasOnly(["name", "contact", "childAge", "price", "note", "status", "createdAt"])
+                    && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() < 100
+                    && request.resource.data.contact is string && request.resource.data.contact.size() > 0 && request.resource.data.contact.size() < 100
+                    && request.resource.data.status == "new";
+      allow read, update, delete: if isStaff();
+    }
+
+    match /surveys/{id} {
+      allow create: if signedIn();
+      allow read, update, delete: if isStaff();
+    }
+
+    match /partners/{id} {
+      allow read: if isStaff();
+      allow write: if isAdmin();
+    }
+
+    match /config/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+  }
+}
