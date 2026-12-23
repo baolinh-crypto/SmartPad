@@ -23,6 +23,12 @@
     },
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "f047a84e-d72c-478d-842f-ab5f58fe5bfd"
+      }
+    },
+    "owner": "blinhblinh"
   }
 }
