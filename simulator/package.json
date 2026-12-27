@@ -1,0 +1,13 @@
+{
+  "name": "smartpad-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Giả lập đệm SmartPad gửi dữ liệu tư thế lên Firestore",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env index.js"
+  },
+  "dependencies": {
+    "firebase": "^13.5.1"
+  }
+}

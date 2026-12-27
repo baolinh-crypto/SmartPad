@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quản lý tài khoản SmartPad</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#B5523B}a:hover{color:#8E3B27}
+</style>
+</helmet>
+<div style="background: #F4EFE6; font-family: 'Be Vietnam Pro', Arial, sans-serif; color: #1F3A44; min-height: 100vh; display: flex; flex-wrap: wrap">
+
+<aside style="flex: 1 1 220px; max-width: 260px; background: #1F3A44; color: #C9DCD9; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box">
+<span style="font-size: 20px; font-weight: 700; color: #FBF7F0; padding: 0 10px 18px">Smart<span style="color: #E9A08C">Pad</span> Admin</span>
+<a href="Admin.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Tổng quan thử nghiệm</a>
+<a href="Accounts.dc.html" style="text-decoration: none; color: #FBF7F0; background: #2E5460; padding: 11px 12px; border-radius: 10px; font-size: 14px; font-weight: 600">Tài khoản</a>
+<a href="Devices.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Gia đình &amp; đệm</a>
+<a href="Events.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Nhật ký sự kiện</a>
+<a href="Signups.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Đăng ký dùng thử</a>
+<a href="Survey.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Khảo sát</a>
+<a href="Partners.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Đối tác &amp; tích hợp</a>
+<div style="flex: 1"></div>
+<span style="font-size: 12px; color: #8FB1AD; padding: 0 10px">Đăng nhập: Quản trị viên</span>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">Quản lý tài khoản</h1>
+<span style="font-size: 13px; color: #5E6A70">7 tài khoản phụ huynh · 4 thành viên nhóm · số liệu minh họa</span>
+</div>
+<button style="font-family: inherit; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 10px; border: none; background: #B5523B; color: #FFF8F3">+ Thêm tài khoản</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<div style="display: flex; background: #EAE2D4; border-radius: 12px; padding: 4px">
+<button style="font-family: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border: none; border-radius: 9px; background: #FFFDF9; color: #1F3A44">Phụ huynh (7)</button>
+<button style="font-family: inherit; font-size: 14px; padding: 8px 16px; border: none; border-radius: 9px; background: transparent; color: #4A555B">Nhóm dự án (4)</button>
+<button style="font-family: inherit; font-size: 14px; padding: 8px 16px; border: none; border-radius: 9px; background: transparent; color: #6B757A">Trường / trung tâm · sắp có</button>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5E6A70">Tìm<input type="text" placeholder="Tên, email, SĐT" style="font-family: inherit; font-size: 13px; padding: 8px 12px; border: 1px solid #CFC6B8; border-radius: 10px; background: #FFFDF9; width: 190px"></label>
+<button style="font-family: inherit; font-size: 13px; padding: 8px 14px; border-radius: 10px; border: 1px solid #CFC6B8; background: #FFFDF9; color: #1F3A44">Gói: Tất cả ▾</button>
+<button style="font-family: inherit; font-size: 13px; padding: 8px 14px; border-radius: 10px; border: 1px solid #CFC6B8; background: #FFFDF9; color: #1F3A44">Trạng thái: Tất cả ▾</button>
+</div>
+</div>
+
+<div style="background: #FFFDF9; border: 1px solid #E2D8C8; border-radius: 16px; padding: 8px 20px; overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 840px">
+<thead><tr style="text-align: left; color: #5E6A70; font-size: 12px"><th style="padding: 12px 8px; border-bottom: 1px solid #E2D8C8">Phụ huynh</th><th style="padding: 12px 8px; border-bottom: 1px solid #E2D8C8">Con</th><th style="padding: 12px 8px; border-bottom: 1px solid #E2D8C8">Đệm</th><th style="padding: 12px 8px; border-bottom: 1px solid #E2D8C8">Gói</th><th style="padding: 12px 8px; border-bottom: 1px solid #E2D8C8">Đăng nhập gần nhất</th><th style="padding: 12px 8px; border-bottom: 1px solid #E2D8C8">Trạng thái</th><th style="padding: 12px 8px; border-bottom: 1px solid #E2D8C8; text-align: right">Thao tác</th></tr></thead>
+<tbody>
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><div style="display: flex; flex-direction: column"><span style="font-weight: 600">Nguyễn Thu Hà</span><span style="font-size: 12px; color: #5E6A70">ha.nguyen@email.com</span></div></td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">An, 8 tuổi</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">SP-0421</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><span style="font-size: 12px; font-weight: 600; background: #F7E1D9; color: #8E3B27; padding: 4px 10px; border-radius: 999px">Premium (thử)</span></td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA; color: #4A555B">Hôm nay, 20:41</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><span style="font-size: 12px; font-weight: 600; background: #E4F1EF; color: #17695F; padding: 4px 10px; border-radius: 999px">Hoạt động</span></td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA; text-align: right"><a href="#" style="font-size: 13px; font-weight: 600; text-decoration: none">Chi tiết</a></td></tr>
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><div style="display: flex; flex-direction: column"><span style="font-weight: 600">Trần Minh Đức</span><span style="font-size: 12px; color: #5E6A70">09xx xxx 218</span></div></td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">Bảo, 6 tuổi</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">SP-0422</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><span style="font-size: 12px; font-weight: 600; background: #E4F1EF; color: #17695F; padding: 4px 10px; border-radius: 999px">Basic</span></td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA; color: #4A555B">Hôm qua</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><span style="font-size: 12px; font-weight: 600; background: #E4F1EF; color: #17695F; padding: 4px 10px; border-radius: 999px">Hoạt động</span></td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA; text-align: right"><a href="#" style="font-size: 13px; font-weight: 600; text-decoration: none">Chi tiết</a></td></tr>
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><div style="display: flex; flex-direction: column"><span style="font-weight: 600">Lê Phương Anh</span><span style="font-size: 12px; color: #5E6A70">phuonganh@email.com</span></div></td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">Minh, 9 tuổi · Khoa, 7 tuổi</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">SP-0423, SP-0426</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><span style="font-size: 12px; font-weight: 600; background: #F7E1D9; color: #8E3B27; padding: 4px 10px; border-radius: 999px">Premium (thử)</span></td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA; color: #4A555B">3 ngày trước</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><span style="font-size: 12px; font-weight: 600; background: #E4F1EF; color: #17695F; padding: 4px 10px; border-radius: 999px">Hoạt động</span></td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA; text-align: right"><a href="#" style="font-size: 13px; font-weight: 600; text-decoration: none">Chi tiết</a></td></tr>
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><div style="display: flex; flex-direction: column"><span style="font-weight: 600">Phạm Quốc Huy</span><span style="font-size: 12px; color: #5E6A70">09xx xxx 774</span></div></td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA">Chưa tạo hồ sơ</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA; color: #6B757A">Chưa ghép</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><span style="font-size: 12px; font-weight: 600; background: #E4F1EF; color: #17695F; padding: 4px 10px; border-radius: 999px">Basic</span></td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA; color: #4A555B">Chưa đăng nhập</td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA"><span style="font-size: 12px; font-weight: 600; background: #E7EEF6; color: #2F557E; padding: 4px 10px; border-radius: 999px">Chờ xác thực</span></td><td style="padding: 12px 8px; border-bottom: 1px solid #EFE7DA; text-align: right"><a href="#" style="font-size: 13px; font-weight: 600; text-decoration: none">Gửi lại mã</a></td></tr>
+<tr><td style="padding: 12px 8px"><div style="display: flex; flex-direction: column"><span style="font-weight: 600">Vũ Thanh Mai</span><span style="font-size: 12px; color: #5E6A70">thanhmai@email.com</span></div></td><td style="padding: 12px 8px">Linh, 10 tuổi</td><td style="padding: 12px 8px">SP-0424</td><td style="padding: 12px 8px"><span style="font-size: 12px; font-weight: 600; background: #E4F1EF; color: #17695F; padding: 4px 10px; border-radius: 999px">Basic</span></td><td style="padding: 12px 8px; color: #4A555B">2 tuần trước</td><td style="padding: 12px 8px"><span style="font-size: 12px; font-weight: 600; background: #EDE8E1; color: #4A555B; padding: 4px 10px; border-radius: 999px">Đã khóa</span></td><td style="padding: 12px 8px; text-align: right"><a href="#" style="font-size: 13px; font-weight: 600; text-decoration: none">Mở khóa</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #FFFDF9; border: 1px solid #E2D8C8; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700">Quản trị viên</span>
+<span style="font-size: 13px; line-height: 1.5; color: #4A555B">Thêm, khóa, xóa tài khoản; đặt lại mật khẩu; đổi gói; gỡ hoặc gán lại đệm; phân quyền thành viên.</span>
+</div>
+<div style="background: #FFFDF9; border: 1px solid #E2D8C8; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700">Thành viên nhóm</span>
+<span style="font-size: 13px; line-height: 1.5; color: #4A555B">Xem tài khoản và dữ liệu thử nghiệm đã ẩn danh, xuất báo cáo. Không xem được mật khẩu hay sửa tài khoản.</span>
+</div>
+<div style="background: #FFFDF9; border: 1px dashed #CFC6B8; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 700; color: #4A555B">Trường / trung tâm · phase sau</span>
+<span style="font-size: 13px; line-height: 1.5; color: #5E6A70">Quản lý nhiều đệm trong một lớp, mời phụ huynh liên kết với con (mô hình B2B2C).</span>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":740}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thống kê app SmartPad</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#B5523B}a:hover{color:#8E3B27}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF7F0; font-family: 'Be Vietnam Pro', Arial, sans-serif; color: #1F3A44; display: flex; flex-direction: column">
+<div style="padding: 24px 20px 0; display: flex; flex-direction: column; gap: 14px; flex: 1; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 22px; font-weight: 700">Thống kê</span>
+<span style="font-size: 12px; font-weight: 700; color: #8E3B27; background: #F7E1D9; padding: 5px 12px; border-radius: 999px">PREMIUM</span>
+</div>
+<div style="display: flex; background: #EFE7DA; border-radius: 14px; padding: 4px">
+<button style="flex: 1; font-family: inherit; font-size: 13px; padding: 8px; border: none; border-radius: 10px; background: transparent; color: #4A555B">Ngày</button>
+<button style="flex: 1; font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px; border: none; border-radius: 10px; background: #FFFDF9; color: #1F3A44">Tuần</button>
+<button style="flex: 1; font-family: inherit; font-size: 13px; padding: 8px; border: none; border-radius: 10px; background: transparent; color: #4A555B">Tháng</button>
+</div>
+
+<div style="background: #FFFDF9; border: 1px solid #E2D8C8; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5E6A70">Thời gian ngồi học tuần này</span><span style="font-size: 26px; font-weight: 700">8 giờ 40′</span></div>
+<span style="font-size: 12px; font-weight: 600; color: #17695F">+12% so với tuần trước</span>
+</div>
+<svg role="img" aria-label="Biểu đồ cột thời gian ngồi học từ thứ 2 đến chủ nhật, cao nhất thứ 5" width="318" height="120" viewBox="0 0 318 120">
+<line x1="0" y1="119" x2="318" y2="119" stroke="#E2D8C8"/>
+<rect x="6" y="50" width="32" height="69" rx="6" fill="#8FB1AD"/>
+<rect x="51" y="38" width="32" height="81" rx="6" fill="#8FB1AD"/>
+<rect x="96" y="60" width="32" height="59" rx="6" fill="#8FB1AD"/>
+<rect x="141" y="22" width="32" height="97" rx="6" fill="#1F3A44"/>
+<rect x="186" y="44" width="32" height="75" rx="6" fill="#8FB1AD"/>
+<rect x="231" y="84" width="32" height="35" rx="6" fill="#8FB1AD"/>
+<rect x="276" y="96" width="32" height="23" rx="6" fill="#8FB1AD"/>
+</svg>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); font-size: 11px; color: #5E6A70; text-align: center"><span>T2</span><span>T3</span><span>T4</span><span style="font-weight: 700; color: #1F3A44">T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="background: #1F3A44; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #C9DCD9">Tỉ lệ ngồi đúng tư thế</span>
+<span style="font-size: 26px; font-weight: 700; color: #FBF7F0">78%</span>
+<span style="font-size: 11px; color: #8FB1AD">tuần trước 71% · tự chỉnh 82%</span>
+</div>
+<div style="background: #FFFDF9; border: 1px solid #E2D8C8; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #5E6A70">Phụ huynh phải can thiệp</span>
+<span style="font-size: 26px; font-weight: 700">4 lần</span>
+<span style="font-size: 11px; color: #6B757A">tuần trước 7 lần</span>
+</div>
+</div>
+
+<div style="background: #FFFDF9; border: 1px solid #E2D8C8; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 600">Hướng lệch hay gặp</span>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 84px; font-size: 13px">Lệch trái</span><div style="flex: 1; height: 10px; background: #EFE7DA; border-radius: 5px"><div style="width: 58%; height: 10px; background: #B5523B; border-radius: 5px"></div></div><span style="width: 36px; font-size: 13px; text-align: right">58%</span></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 84px; font-size: 13px">Chồm trước</span><div style="flex: 1; height: 10px; background: #EFE7DA; border-radius: 5px"><div style="width: 27%; height: 10px; background: #E9A08C; border-radius: 5px"></div></div><span style="width: 36px; font-size: 13px; text-align: right">27%</span></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 84px; font-size: 13px">Lệch phải</span><div style="flex: 1; height: 10px; background: #EFE7DA; border-radius: 5px"><div style="width: 15%; height: 10px; background: #8FB1AD; border-radius: 5px"></div></div><span style="width: 36px; font-size: 13px; text-align: right">15%</span></div>
+</div>
+<span style="font-size: 12px; color: #4A555B">Gợi ý: con hay lệch trái, thử kê điện thoại thẳng trước mặt.</span>
+</div>
+<span style="font-size: 11px; color: #6B757A">Số liệu minh họa</span>
+</div>
+
+<nav style="height: 72px; border-top: 1px solid #E2D8C8; background: #FFFDF9; display: flex; justify-content: space-around; align-items: center">
+<a href="#" style="font-size: 11px; color: #5E6A70; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 2px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</a>
+<a href="#" style="font-size: 11px; color: #5E6A70; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 2px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg>Cảnh báo</a>
+<a href="#" style="font-size: 11px; font-weight: 600; color: #B5523B; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 2px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Thống kê</a>
+<a href="#" style="font-size: 11px; color: #5E6A70; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 2px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Cài đặt</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

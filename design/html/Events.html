@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nhật ký sự kiện SmartPad</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#B5523B}a:hover{color:#8E3B27}
+</style>
+</helmet>
+<div style="background: #F4EFE6; font-family: 'Be Vietnam Pro', Arial, sans-serif; color: #1F3A44; min-height: 100vh; display: flex; flex-wrap: wrap">
+<aside style="flex: 1 1 220px; max-width: 260px; background: #1F3A44; color: #C9DCD9; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box">
+<span style="font-size: 20px; font-weight: 700; color: #FBF7F0; padding: 0 10px 18px">Smart<span style="color: #E9A08C">Pad</span> Admin</span>
+<a href="Admin.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Tổng quan thử nghiệm</a>
+<a href="Accounts.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Tài khoản</a>
+<a href="Devices.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Gia đình &amp; đệm</a>
+<a href="Events.dc.html" style="text-decoration: none; color: #FBF7F0; background: #2E5460; padding: 11px 12px; border-radius: 10px; font-size: 14px; font-weight: 600">Nhật ký sự kiện</a>
+<a href="Signups.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Đăng ký dùng thử</a>
+<a href="Survey.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Khảo sát</a>
+<a href="Partners.dc.html" style="text-decoration: none; color: #C9DCD9; padding: 11px 12px; border-radius: 10px; font-size: 14px">Đối tác &amp; tích hợp</a>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">Nhật ký sự kiện</h1>
+<span style="font-size: 13px; color: #5E6A70">Gán nhãn đúng / nhầm để tính độ tin cậy · 38 sự kiện chưa gán nhãn · số liệu minh họa</span>
+</div>
+<button style="font-family: inherit; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 10px; border: none; background: #B5523B; color: #FFF8F3">Xuất CSV</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button style="font-family: inherit; font-size: 13px; padding: 8px 14px; border-radius: 10px; border: 1px solid #CFC6B8; background: #FFFDF9; color: #1F3A44">Đệm: Tất cả ▾</button>
+<button style="font-family: inherit; font-size: 13px; padding: 8px 14px; border-radius: 10px; border: 1px solid #CFC6B8; background: #FFFDF9; color: #1F3A44">Loại: Rung nhắc ▾</button>
+<button style="font-family: inherit; font-size: 13px; padding: 8px 14px; border-radius: 10px; border: 1px solid #CFC6B8; background: #FFFDF9; color: #1F3A44">Nhãn: Chưa gán ▾</button>
+<button style="font-family: inherit; font-size: 13px; padding: 8px 14px; border-radius: 10px; border: 1px solid #CFC6B8; background: #FFFDF9; color: #1F3A44">17/12/2026 ▾</button>
+</div>
+
+<div style="background: #FFFDF9; border: 1px solid #E2D8C8; border-radius: 16px; padding: 8px 20px; overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 820px">
+<thead><tr style="text-align: left; color: #5E6A70; font-size: 12px"><th style="padding: 12px 8px; border-bottom: 1px solid #E2D8C8">Thời điểm</th><th style="padding: 12px 8px; border-bottom: 1px solid #E2D8C8">Đệm</th><th style="padding: 12px 8px; border-bottom: 1px solid #E2D8C8">Sự kiện</th><th style="padding: 12px 8px; border-bottom: 1px solid #E2D8C8">Lệch so với mốc</th><th style="padding: 12px 8px; border-bottom: 1px solid #E2D8C8">Kết quả</th><th style="padding: 12px 8px; border-bottom: 1px solid #E2D8C8">Nhãn quan sát</th></tr></thead>
+<tbody>
+<tr><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">20:41:07</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">SP-0421</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA; font-weight: 600">Rung lần 2 + báo app</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">Trái +15 điểm</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">Báo đến sau 2,1 giây</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA"><div style="display: flex; gap: 6px"><button style="font-family: inherit; font-size: 12px; padding: 6px 10px; border-radius: 8px; border: 1px solid #1E8C82; background: #FFFDF9; color: #17695F">Đúng</button><button style="font-family: inherit; font-size: 12px; padding: 6px 10px; border-radius: 8px; border: 1px solid #E9A08C; background: #FFFDF9; color: #8E3B27">Báo nhầm</button></div></td></tr>
+<tr><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">20:39:02</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">SP-0421</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA; font-weight: 600">Rung lần 1</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">Trái +14 điểm</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">Chưa chỉnh</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA"><span style="font-size: 12px; font-weight: 600; background: #E4F1EF; color: #17695F; padding: 4px 10px; border-radius: 999px">Đúng</span></td></tr>
+<tr><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">20:22:45</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">SP-0422</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA; font-weight: 600">Rung lần 1</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">Phải +11 điểm</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">Tự chỉnh sau 9 giây</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA"><span style="font-size: 12px; font-weight: 600; background: #F7E1D9; color: #8E3B27; padding: 4px 10px; border-radius: 999px">Báo nhầm · nghiêng lấy đồ</span></td></tr>
+<tr><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">20:12:30</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">SP-0423</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA; font-weight: 600">Rung lần 1</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">Trước +12 điểm</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">Tự chỉnh sau 15 giây</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA"><span style="font-size: 12px; font-weight: 600; background: #E4F1EF; color: #17695F; padding: 4px 10px; border-radius: 999px">Đúng</span></td></tr>
+<tr><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">19:58:10</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">SP-0421</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA; font-weight: 600">Nhắc nghỉ</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">Ngồi liên tục 40′</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA">Đứng dậy sau 1 phút</td><td style="padding: 11px 8px; border-bottom: 1px solid #EFE7DA; color: #6B757A">Không cần nhãn</td></tr>
+<tr><td style="padding: 11px 8px">—</td><td style="padding: 11px 8px">SP-0426</td><td style="padding: 11px 8px; font-weight: 600">Không rung</td><td style="padding: 11px 8px">—</td><td style="padding: 11px 8px">Người quan sát ghi nhận trẻ lệch &gt; 3′</td><td style="padding: 11px 8px"><span style="font-size: 12px; font-weight: 600; background: #EDE8E1; color: #4A555B; padding: 4px 10px; border-radius: 999px">Bỏ sót (thêm tay)</span></td></tr>
+</tbody>
+</table>
+</div>
+<span style="font-size: 12px; color: #5E6A70">Nhãn do người quan sát gán sau mỗi phiên. Tổng quan thử nghiệm dùng các nhãn này để tính tỉ lệ báo nhầm và bỏ sót.</span>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
