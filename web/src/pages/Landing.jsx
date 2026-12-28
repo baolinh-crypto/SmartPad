@@ -786,7 +786,7 @@ export default function Landing() {
             title="Bộ sưu tập vỏ đệm – đa phong cách, đúng sở thích"
             text="Vỏ đệm tháo rời bằng khóa kéo."
           />
-          <div className="g-row g-gap12">
+          <div className="g-row g-gap12 g-perks">
             {PERKS.map(([icon, t]) => (
               <span key={t} className="g-perk">
                 <img src={A(icon)} alt="" />

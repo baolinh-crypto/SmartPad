@@ -447,31 +447,146 @@ button.g-tier:focus-visible { outline: 3px solid var(--teal-deep); outline-offse
   .g-skin, .g-skin:nth-child(4) { grid-column: span 1; }
   .g-skin:nth-child(5) { grid-column: 1 / span 2; }
 }
+/* ===== ĐIỆN THOẠI (≤ 640px). Máy tính không bị ảnh hưởng ===== */
 @media (max-width: 640px) {
-  .g-nav { order: 3; flex-basis: 100%; gap: 14px; font-size: 15px; }
-  .g-hero-art { min-height: 0; padding: 30px 10px; }
-  .g-hero-bear { width: 80px; height: 80px; }
-  .g-hero-dino { width: 64px; height: 64px; left: -6px; }
-  .g-layers, .g-plans, .g-hero-grid, .g-signup { grid-template-columns: 1fr; }
+  /* Bố cục chung */
+  .g-wrap { padding: 0 16px; }
+  .g-layers, .g-plans, .g-hero-grid, .g-signup, .g-split, .g-features, .g-accessories, .g-problems { grid-template-columns: 1fr; }
+  .g-form-grid, .g-tiers { grid-template-columns: 1fr; }
+
+  /* 2. Khoảng cách và chữ */
+  .g-sec, .g-sec-sky, .g-sec-cta { padding: 44px 0; }
+  .g-sec .g-gap32, .g-sec .g-gap36, .g-sec .g-gap40 { gap: 24px; }
+  .g-hero-grid, .g-split, .g-layers, .g-preorder { gap: 24px; }
+  .g-h1, .g-h1-sm { font-size: 32px; line-height: 1.12; }
+  .g-h2 { font-size: 26px; line-height: 1.18; }
+  .g-h3 { font-size: 23px; }
+  .g-lead, .g-p { font-size: 16px; line-height: 1.5; }
+  .g-muted { font-size: 15px; line-height: 1.45; }
+  .g-sec-head { gap: 10px; }
+  .g-field input, .g-field select, .g-field textarea { font-size: 16px; } /* < 16px thì iPhone tự phóng to */
+
+  /* 1. Đầu trang: hàng 1 logo + nút, hàng 2 menu vuốt ngang */
+  .g-header { padding: 10px 0; }
+  .g-nav-bar { min-height: 0; gap: 8px; padding: 8px 8px 6px 10px; border-radius: 22px; }
+  .g-page .g-logo { font-size: 21px; gap: 6px; }
+  .g-logo img { width: 32px; height: 32px; }
+  .g-header .g-btn-sm { height: 40px; margin-left: auto; padding: 0 12px; font-size: 14px; border-radius: 16px; }
+  .g-header .g-btn-icon-sm { width: 18px; height: 18px; margin-right: 6px; }
+  .g-nav {
+    order: 3; flex: 0 0 100%; flex-wrap: nowrap; gap: 18px; overflow-x: auto; white-space: nowrap; font-size: 15px;
+    padding: 4px 2px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .g-nav::-webkit-scrollbar { display: none; }
+  .g-nav a { flex-shrink: 0; }
+
+  /* 3. Hình trang trí */
+  .g-deco, .g-step-deco { display: none; }
+  .g-plan-crown { width: 40px; height: 40px; top: 14px; right: 14px; }
+  .g-plan-plus > .g-col { padding-right: 44px; } /* chừa chỗ cho vương miện, không đè tên gói */
+  .g-form-crown { width: 40px; height: 40px; top: -16px; right: 14px; }
+  .g-hero-art { min-height: 0; padding: 24px 6px 18px; }
+  .g-hero-bear { width: 56px !important; height: 56px !important; right: -4px; bottom: 4px; }
+  .g-hero-dino { width: 46px; height: 46px; left: -8px; top: auto; bottom: 10px; }
+  .g-bubble { font-size: 13px; padding: 8px 12px; max-width: 200px; }
+  .g-hero-pain .g-bubble { max-width: 200px; }
+  .g-bubble img { width: 22px; height: 22px; }
+  .g-photo { border-radius: 28px; padding: 6px; }
+  .g-photo img { border-radius: 22px; }
+
+  /* 4. Nút chính rộng 100% */
+  .g-hero .g-row, .g-signup .g-row { flex-direction: column; gap: 12px; }
+  .g-hero .g-btn, .g-plan .g-btn, .g-trial .g-btn, .g-signup .g-btn {
+    width: 100%; align-self: stretch; height: auto; min-height: 48px; padding: 10px 16px; white-space: normal; text-align: center; font-size: 17px;
+  }
+
+  /* Hero */
+  .g-hero, .g-hero-pain { padding: 12px 0 44px; }
+  .g-hero .g-gap20 { gap: 14px; }
+
+  /* 5. Ba thẻ nỗi lo: số bên trái, chữ bên phải */
+  .g-problems { margin-top: 16px; gap: 12px; }
+  .g-step { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 4px; padding: 14px 16px; align-items: start; }
+  .g-step .g-num-solid { grid-row: span 2; width: 44px; height: 44px; border-radius: 15px; font-size: 22px; }
+  .g-step-title { font-size: 19px; }
+  .g-alert { margin-top: 16px; }
+
+  /* Sản phẩm */
+  .g-product { min-height: 0; }
+  .g-product-glow { width: 240px; height: 240px; }
+  .g-product-img { max-width: 260px; }
+  .g-plans { gap: 16px; }
+  .g-plan { padding: 20px; gap: 12px; }
+  .g-plan-name { font-size: 25px; }
+  .g-price { font-size: 23px; }
+  .g-list { gap: 8px; }
+  .g-list li { font-size: 15px; }
   .g-plan-img { opacity: 0.35; }
   .g-plan > .g-row { padding-right: 0; }
-  .g-skins { grid-template-columns: 1fr; }
-  .g-skin, .g-skin:nth-child(4), .g-skin:nth-child(5) { grid-column: auto; }
-  .g-signup { padding: 24px; border-radius: 30px; }
+
+  /* 6. Tính năng: 1 cột, icon trái chữ phải */
+  .g-features { gap: 12px; }
+  .g-feature { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 4px; padding: 14px 16px; align-items: start; }
+  .g-feature-icon { grid-row: span 3; width: 44px; height: 44px; border-radius: 15px; }
+  .g-feature-icon img { width: 32px; height: 32px; }
+  .g-feature-title { font-size: 18px; }
+  .g-feature .g-mini-tag { margin-top: 2px; justify-self: start; }
+
+  /* 7. Vỏ đệm: hàng vuốt ngang, thấy một phần thẻ kế tiếp */
+  .g-perks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .g-perk { gap: 6px; padding: 6px 10px 6px 6px; font-size: 13px; border-radius: 18px; line-height: 1.25; }
+  .g-perk img { width: 24px; height: 24px; flex-shrink: 0; }
+  .g-skins {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    margin: 0 -16px; padding: 4px 16px 18px; scroll-padding: 0 16px; scrollbar-width: none;
+  }
+  .g-skins::-webkit-scrollbar { display: none; }
+  .g-skin, .g-skin:nth-child(4), .g-skin:nth-child(5) { flex: 0 0 72%; scroll-snap-align: start; padding: 14px 14px 16px; border-radius: 26px; gap: 6px; }
+  .g-skin:hover { transform: none; }
+  .g-skin-img { height: 140px; }
+  .g-skin-glow { width: 180px; height: 180px; }
+  .g-skin-name { font-size: 20px; }
+  .g-skin-text { font-size: 14px; flex: 1; }
+  .g-skin-hot { left: 12px; top: 12px; }
+
+  /* 8. Bên trong chiếc đệm */
+  .g-layers-art { padding: 14px; }
+  .g-layers-art svg { max-width: 240px !important; }
+  .g-layer-title { font-size: 18px; }
+  .g-num { width: 38px; height: 38px; border-radius: 13px; font-size: 18px; }
+  .g-layers > .g-gap20 { gap: 14px; }
+
+  /* 9. Phụ kiện: ảnh 56px trái, giá dưới mô tả */
+  .g-accessories { gap: 12px; }
+  .g-acc { display: grid; grid-template-columns: 56px 1fr; column-gap: 14px; row-gap: 8px; padding: 14px 16px; align-items: start; }
+  .g-acc-icon { grid-row: span 2; width: 56px; height: 56px; border-radius: 18px; }
+  .g-acc-icon img { width: 48px; height: 40px; }
+  .g-acc-title { font-size: 18px; }
+  .g-acc-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .g-acc-price { justify-self: start; font-size: 16px; padding: 3px 12px; }
+
+  /* 10. Đặt trước */
+  .g-tiers { gap: 18px; }
+  .g-mascots { flex-wrap: nowrap; }
   .g-mascot { width: 60px; height: 60px; }
-  .g-mascot-74 { width: 56px; height: 56px; }
-  .g-split, .g-features, .g-accessories, .g-problems { grid-template-columns: 1fr; }
-  .g-form-grid { grid-template-columns: 1fr; }
-  .g-tiers { grid-template-columns: 1fr; }
-  .g-trial { flex-direction: column; align-items: flex-start; padding: 22px; }
-  .g-trial-icon { width: 64px; height: 64px; }
-  .g-signup .g-deco, #thu .g-deco { display: none; }
-  .g-form-big { padding: 22px; }
-  .g-sec-cta .g-signup { padding: 28px 22px; }
-  .g-acc { flex-wrap: wrap; row-gap: 10px; }
-  .g-acc > .g-grow { flex: 1 1 calc(100% - 86px); min-width: 0; }
-  .g-acc-price { margin-left: 86px; }
-  .g-plan-crown { width: 56px; height: 56px; }
+  .g-mascot-74 { width: 52px; height: 52px; }
+  .g-form-big { padding: 18px; gap: 12px; border-radius: 28px; }
+  .g-form-title { font-size: 24px; }
+  .g-trial { flex-direction: column; align-items: flex-start; padding: 18px; gap: 12px; }
+  .g-trial-icon { width: 48px; height: 48px; }
+
+  /* Kêu gọi cuối trang */
+  .g-signup { padding: 24px; border-radius: 30px; gap: 18px; }
+  .g-sec-cta .g-signup { padding: 24px 18px; }
+  .g-cta-art img { width: 60%; max-width: 200px; }
+
+  /* 11. Chân trang: logo 1 hàng, Sản phẩm + Hỗ trợ 2 cột, Liên hệ rộng hết hàng */
+  .g-footer-big { padding: 32px 0 22px; }
+  .g-footer-grid { grid-template-columns: 1fr 1fr; gap: 22px 16px; }
+  .g-footer-grid > :first-child, .g-footer-grid > :last-child { grid-column: 1 / -1; }
+  .g-footer-col { font-size: 14px; }
+  .g-contact { word-break: normal; overflow-wrap: normal; }
+  .g-footer-bottom { margin-top: 22px; font-size: 13px; line-height: 1.5; }
 }
 
 /* Lỗi từng ô của form đặt trước */
