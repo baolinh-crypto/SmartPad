@@ -261,6 +261,8 @@ html { scroll-behavior: smooth; }
 .g-grow { flex: 1; min-width: 0; }
 .g-justify-center { justify-content: center; }
 .g-anchor { position: absolute; top: 0; }
+/* Nhảy tới mục bằng # thì chừa khoảng nhỏ phía trên cho tiêu đề không dính sát mép */
+.g-page [id] { scroll-margin-top: 16px; }
 .g-p-bold { font-weight: 700; }
 .g-h1-sm { font-size: clamp(40px, 5.2vw, 64px); line-height: 1.04; }
 .g-h3 { margin: 0; font-family: var(--display); font-size: 30px; line-height: 1.15; font-weight: 800; color: var(--ink); }

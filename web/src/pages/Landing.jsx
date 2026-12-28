@@ -553,6 +553,40 @@ function TrialModal({ onClose }) {
 export default function Landing() {
   const [planId, setPlanId] = useState(DEFAULT_PLAN);
   const [trialOpen, setTrialOpen] = useState(false);
+
+  // Mở thẳng link có # (vd /#thu): trình duyệt tìm id trước khi React vẽ xong nên không tự nhảy.
+  // Nhảy tới mục ngay khi trang hiện ra, rồi căn lại 1 lần khi ảnh + font tải xong (trừ khi người dùng đã tự cuộn).
+  useEffect(() => {
+    let id = "";
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch {
+      return; // # viết sai định dạng: bỏ qua
+    }
+    const target = id && document.getElementById(id);
+    if (!target) return;
+
+    const jump = () => target.scrollIntoView({ behavior: "instant", block: "start" });
+    jump();
+
+    let userMoved = false;
+    let done = false;
+    const markMoved = () => (userMoved = true);
+    const events = ["wheel", "touchstart", "keydown", "mousedown"];
+    events.forEach((e) => window.addEventListener(e, markMoved, { passive: true }));
+    const cleanup = () => {
+      done = true;
+      events.forEach((e) => window.removeEventListener(e, markMoved));
+    };
+
+    const pageLoaded = document.readyState === "complete" ? Promise.resolve() : new Promise((r) => window.addEventListener("load", r, { once: true }));
+    Promise.all([pageLoaded, document.fonts ? document.fonts.ready : null]).then(() => {
+      if (done) return;
+      if (!userMoved) jump();
+      cleanup();
+    });
+    return cleanup;
+  }, []);
   return (
     <div className="g-page">
       <header className="g-header">
@@ -763,7 +797,7 @@ export default function Landing() {
           <div className="g-skins">
             {SKINS.map((s) => (
               <div key={s.img} className="g-skin" style={{ background: `linear-gradient(160deg, ${s.bg[0]}, ${s.bg[1]})` }}>
-                {s.hot && <span className="g-skin-hot">Bán chạy nhất</span>}
+                {s.hot && <span className="g-skin-hot">Nổi bật</span>}
                 <div className="g-skin-glow" />
                 <img src={A(s.img)} alt={`Vỏ đệm SmartPad mẫu ${s.name}`} className={s.hot ? "g-skin-img g-skin-fade" : "g-skin-img"} />
                 <span className="g-skin-name">{s.name}</span>
