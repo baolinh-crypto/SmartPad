@@ -54,6 +54,9 @@ html { scroll-behavior: smooth; }
   background: var(--title); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .g-h2-cta { line-height: 1.1; padding: 0; }
+/* Màu chuyển sắc chỉ tô trong khung chữ: chừa chỗ phía trên cho dấu tiếng Việt (ỗ, ồ, ẫ…) ở dòng đầu,
+   rồi kéo lên lại đúng bằng đó để vị trí tiêu đề không đổi */
+.g-h1, .g-h2 { padding-top: 0.22em; margin-top: -0.22em; }
 .g-lead { margin: 0; font-size: 19px; line-height: 1.55; font-weight: 700; color: var(--muted); max-width: 520px; }
 .g-p { margin: 0; font-size: 18px; line-height: 1.55; font-weight: 600; color: var(--muted); }
 .g-p-plum { font-weight: 700; color: #5a3d5c; }
