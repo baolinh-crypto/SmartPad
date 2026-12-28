@@ -47,6 +47,40 @@ const PERKS = [
 const PAD_PRICE = "899.000đ";
 const SKIN_PRICE = "89.000đ";
 
+// Thông tin liên hệ của nhóm (dùng chung cho footer và form đặt trước)
+const CONTACT = {
+  phone: "039 803 4484",
+  tel: "tel:+84398034484",
+  email: "smartpadvietnam@gmail.com",
+  fanpage: "https://www.facebook.com/profile.php?id=61597859262217",
+};
+
+// Icon nét đơn giản, dùng màu chữ hiện tại (currentColor)
+function Icon({ name }) {
+  const paths = {
+    phone: (
+      <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+    ),
+    mail: (
+      <>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m3 7 9 6 9-6" />
+      </>
+    ),
+    messenger: (
+      <>
+        <path d="M12 3C7 3 3 6.7 3 11.3c0 2.5 1.2 4.7 3.1 6.2V21l3-1.7c.9.3 1.9.4 2.9.4 5 0 9-3.7 9-8.4S17 3 12 3z" />
+        <path d="m7.5 13.5 3-3 2.5 2 3.5-3" />
+      </>
+    ),
+  };
+  return (
+    <svg className="g-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths[name]}
+    </svg>
+  );
+}
+
 // Chỉ có đúng 2 gói Early Bird. "Dùng thử miễn phí" là khối riêng, không phải gói thứ 3
 const PLANS = [
   {
@@ -306,6 +340,12 @@ function PreorderForm({ planId }) {
         <img src={A("deco-crown.svg")} alt="" className="g-btn-icon" />
         {sending ? "Đang gửi…" : plan.button}
       </button>
+      <p className="g-help">
+        Cần hỗ trợ? Gọi <a href={CONTACT.tel}>{CONTACT.phone}</a> hoặc nhắn{" "}
+        <a href={CONTACT.fanpage} target="_blank" rel="noopener noreferrer">
+          fanpage SmartPad
+        </a>
+      </p>
     </form>
   );
 }
@@ -857,9 +897,18 @@ export default function Landing() {
           </div>
           <div className="g-footer-col">
             <span className="g-footer-head">Liên hệ</span>
-            <span>Email [EMAIL NHÓM]</span>
-            <span>Hotline [SỐ ĐIỆN THOẠI]</span>
-            <span>Fanpage [LINK]</span>
+            <a className="g-contact" href={CONTACT.tel}>
+              <Icon name="phone" />
+              {CONTACT.phone}
+            </a>
+            <a className="g-contact" href={`mailto:${CONTACT.email}`}>
+              <Icon name="mail" />
+              {CONTACT.email}
+            </a>
+            <a className="g-contact" href={CONTACT.fanpage} target="_blank" rel="noopener noreferrer">
+              <Icon name="messenger" />
+              SmartPad
+            </a>
           </div>
         </div>
         <div className="g-wrap g-footer-bottom">© 2026 SmartPad · Dự án PINNOVATION · Học viện Công nghệ Bưu chính Viễn thông</div>

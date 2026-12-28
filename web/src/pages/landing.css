@@ -419,6 +419,11 @@ button.g-tier:focus-visible { outline: 3px solid var(--teal-deep); outline-offse
 .g-footer-head { color: var(--yellow); font-weight: 900; font-size: 16px; margin-bottom: 2px; }
 .g-page .g-footer-col a { color: #fff; text-decoration: none; }
 .g-page .g-footer-col a:hover { color: var(--yellow); }
+.g-contact { display: inline-flex; align-items: center; gap: 8px; word-break: break-all; }
+.g-ico { flex-shrink: 0; }
+.g-help { margin: 12px 0 0; text-align: center; font-size: 14px; font-weight: 700; color: var(--muted); }
+.g-help a { color: var(--teal-deep); text-decoration: underline; }
+.g-help a:hover { color: var(--orange); }
 .g-footer-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.2); font-size: 14px; color: #d9d3f5; }
 
 /* Màn hình nhỏ (điện thoại) */
