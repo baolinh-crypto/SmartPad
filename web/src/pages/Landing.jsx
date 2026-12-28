@@ -22,10 +22,10 @@ const FEATURES = [
 ];
 
 const LAYERS = [
-  { n: 1, tone: "orange", title: "Vỏ skin nhân vật", text: "Vỏ vải mềm in nhân vật, có khóa kéo để tháo ra giặt hoặc đổi mẫu." },
-  { n: 2, tone: "cream", title: "Lớp mút êm", text: "Giữ dáng ngồi thoải mái cả buổi học, che hoàn toàn linh kiện bên dưới." },
-  { n: 3, tone: "peach", title: "Tấm cảm biến 4 góc", text: "4 cảm biến lực đo trọng lượng ở mỗi góc để biết con ngồi thẳng hay nghiêng." },
-  { n: 4, tone: "blue", title: "Bộ điều khiển và motor rung", text: "Chip ESP32 rung nhắc ngay trên đệm và gửi kết quả qua Wi-Fi lên app." },
+  { n: 1, tone: "orange", title: "Vỏ đệm cá nhân hóa", text: "Chất liệu vải mềm in nhân vật con yêu thích, tháo rời dễ dàng để giặt hoặc đổi mẫu." },
+  { n: 2, tone: "cream", title: "Lớp đệm êm nâng đỡ", text: "Nâng đỡ êm ái suốt buổi học, bảo vệ trọn vẹn hệ thống thông minh bên trong." },
+  { n: 3, tone: "peach", title: "Hệ thống nhận diện tư thế thông minh", text: "Công nghệ cảm nhận đa điểm theo dõi phân bổ áp lực theo thời gian thực, nhận biết ngay khi con ngồi lệch." },
+  { n: 4, tone: "blue", title: "Bộ xử lý trung tâm SmartPad", text: "Phân tích dữ liệu tư thế, kích hoạt rung nhắc tức thì và đồng bộ không dây với app của bố mẹ." },
 ];
 
 const SKINS = [
@@ -46,6 +46,16 @@ const PERKS = [
 // Giá chính thức (chốt 27/12): đệm 899.000đ, Premium 30.000đ/tháng, vỏ đệm 89.000đ. Ra mắt dự kiến tháng 8/2027
 const PAD_PRICE = "899.000đ";
 const SKIN_PRICE = "89.000đ";
+
+// Phụ kiện bán kèm: đúng 2 món
+const ACCESSORIES = [
+  { img: "pad-tho.png", title: "Vỏ đệm thay thế", text: "5 mẫu, mua thêm để đổi hoặc thay khi giặt", price: SKIN_PRICE },
+  { img: "deco-battery.svg", title: "Bộ pin và sạc SmartPad", text: "Pin dành riêng cho đệm, kèm mạch sạc đi cùng", price: "149.000đ" },
+];
+
+// Suất đặt trước lô đầu tiên
+const SLOTS_TOTAL = 500; // tổng số suất lô đầu, đã chốt
+const SLOTS_BOOKED = null; // số suất đã đặt thật, lấy từ trang quản trị
 
 // Thông tin liên hệ của nhóm (dùng chung cho footer và form đặt trước)
 const CONTACT = {
@@ -105,6 +115,49 @@ const PLANS = [
 const DEFAULT_PLAN = "deposit100k";
 
 const MASCOTS = ["gau-mat", "meo-sao-bang", "khung-long-dau", "tho-may", "robo-bip"];
+
+// Thẻ số suất lô đầu. SLOTS_BOOKED = null (chưa có số thật) thì ẩn thanh, chỉ ghi tổng số suất
+function Slots() {
+  const known = typeof SLOTS_BOOKED === "number";
+  const booked = known ? Math.max(0, SLOTS_BOOKED) : 0;
+  const left = Math.max(0, SLOTS_TOTAL - booked);
+  const pct = Math.min(100, (booked / SLOTS_TOTAL) * 100);
+  const fmt = (n) => n.toLocaleString("vi-VN");
+  return (
+    <div className="g-card g-slots">
+      {known ? (
+        <>
+          <div className="g-slots-row">
+            <span>
+              Đã đặt {fmt(booked)} / {fmt(SLOTS_TOTAL)} suất
+            </span>
+            <span className="g-slots-left">Còn {fmt(left)} suất</span>
+          </div>
+          <div
+            className="g-slots-bar"
+            role="progressbar"
+            aria-label="Số suất đã đặt"
+            aria-valuenow={booked}
+            aria-valuemin={0}
+            aria-valuemax={SLOTS_TOTAL}
+          >
+            <div style={{ width: `${pct}%` }} />
+          </div>
+        </>
+      ) : (
+        <div className="g-slots-row">
+          <span>Lô đầu tiên: {fmt(SLOTS_TOTAL)} suất</span>
+        </div>
+      )}
+      <div className="g-row g-gap10">
+        <span className="g-chip g-chip-sky">
+          <img src={A("deco-cloud.svg")} alt="" />
+          Ra mắt dự kiến tháng 8/2027
+        </span>
+      </div>
+    </div>
+  );
+}
 
 // Hình trang trí: chỉ để nhìn, trình đọc màn hình bỏ qua
 function Deco({ name, style }) {
@@ -598,7 +651,7 @@ export default function Landing() {
             <SectionHead
               tag="SẢN PHẨM"
               title="SmartPad – đệm ngồi thông minh, nhắc con ngồi đúng thay bố mẹ"
-              text="Trông như một chiếc đệm ngồi êm, có vỏ in hình nhân vật bé thích. Bên trong là 4 cảm biến lực ở 4 góc. Khi con ngồi lệch, đệm rung nhẹ nhắc ngay. Bố mẹ theo dõi mọi thứ trên app điện thoại."
+              text="Trông như một chiếc đệm ngồi êm, có vỏ in hình nhân vật bé thích. Bên trong là hệ thống nhận diện tư thế thông minh, hoạt động theo thời gian thực. Khi con ngồi lệch, đệm rung nhẹ nhắc ngay. Bố mẹ theo dõi mọi thứ trên app điện thoại."
             />
             <div className="g-product">
               <div className="g-product-glow" />
@@ -637,7 +690,7 @@ export default function Landing() {
                 30.000đ <small>/ tháng</small>
               </span>
               <ul className="g-list">
-                {["Mọi tính năng của bản Basic", "Phân tích sức khỏe tư thế bằng AI", "Thời khóa biểu", "Quản lý nhiều bé trên một tài khoản"].map((t) => (
+                {["Mọi tính năng của bản Basic", "Trợ lý hỗ trợ sức khỏe tư thế bằng AI", "Thời khóa biểu", "Quản lý nhiều bé trên một tài khoản"].map((t) => (
                   <li key={t}>
                     <Check />
                     {t}
@@ -742,16 +795,18 @@ export default function Landing() {
             Phụ kiện bán kèm
           </h3>
           <div className="g-accessories">
-            <div className="g-card g-acc">
-              <span className="g-acc-icon">
-                <img src={A("pad-tho.png")} alt="" style={{ width: 64, height: 50, objectFit: "contain" }} />
-              </span>
-              <div className="g-col g-gap4 g-grow">
-                <span className="g-acc-title">Vỏ đệm thay thế</span>
-                <span className="g-acc-text">5 mẫu, mua thêm để đổi hoặc thay khi giặt</span>
+            {ACCESSORIES.map((a) => (
+              <div key={a.title} className="g-card g-acc">
+                <span className="g-acc-icon">
+                  <img src={A(a.img)} alt="" />
+                </span>
+                <div className="g-col g-gap4 g-grow">
+                  <span className="g-acc-title">{a.title}</span>
+                  <span className="g-acc-text">{a.text}</span>
+                </div>
+                <span className="g-acc-price">{a.price}</span>
               </div>
-              <span className="g-acc-price">{SKIN_PRICE}</span>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -762,7 +817,7 @@ export default function Landing() {
         <Deco name="deco-star.svg" style={{ left: "3%", top: 50, width: 50, transform: "rotate(-12deg)" }} />
         <div className="g-wrap g-col g-gap40">
           <div className="g-preorder">
-            <div className="g-col g-gap22">
+            <div className="g-col g-gap22 g-preorder-left">
               <SectionHead
                 tag="PRE-ORDER · LÔ ĐẦU TIÊN"
                 tagClass="g-tag-white"
@@ -802,28 +857,16 @@ export default function Landing() {
                   );
                 })}
               </div>
-              <div className="g-card g-slots">
-                <div className="g-slots-row">
-                  <span>Đã đặt [SỐ] / [SỐ] suất</span>
-                  <span className="g-slots-left">Còn [SỐ] suất</span>
-                </div>
-                <div className="g-slots-bar">
-                  <div style={{ width: "64%" }} />
-                </div>
-                <div className="g-row g-gap10">
-                  <span className="g-chip g-chip-sky">
-                    <img src={A("deco-cloud.svg")} alt="" />
-                    Ra mắt dự kiến tháng 8/2027
-                  </span>
-                </div>
-              </div>
-              <div className="g-row g-gap2">
-                {MASCOTS.map((m) => (
-                  <img key={m} src={A(`mascot-${m}.svg`)} alt="" className="g-mascot g-mascot-74" />
-                ))}
-              </div>
             </div>
             <PreorderForm planId={planId} />
+          </div>
+
+          <Slots />
+
+          <div className="g-row g-gap2 g-justify-center g-mascots">
+            {MASCOTS.map((m) => (
+              <img key={m} src={A(`mascot-${m}.svg`)} alt="" className="g-mascot g-mascot-74" />
+            ))}
           </div>
 
           {/* Khối riêng: dùng thử miễn phí. KHÔNG phải gói thứ 3 */}
@@ -911,7 +954,10 @@ export default function Landing() {
             </a>
           </div>
         </div>
-        <div className="g-wrap g-footer-bottom">© 2026 SmartPad · Dự án PINNOVATION · Học viện Công nghệ Bưu chính Viễn thông</div>
+        <div className="g-wrap g-footer-bottom">
+          © 2026 SmartPad · Dự án tham gia cuộc thi P-INNOVATION · Học viện Công nghệ Bưu chính Viễn thông. Sản phẩm nằm trong hệ sinh thái
+          EduNest.One
+        </div>
       </footer>
       {trialOpen && <TrialModal onClose={() => setTrialOpen(false)} />}
     </div>

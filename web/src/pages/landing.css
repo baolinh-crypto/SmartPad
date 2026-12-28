@@ -311,20 +311,30 @@ html { scroll-behavior: smooth; }
 .g-mini-tag-premium { background: var(--violet); color: #fff; }
 .g-mini-tag-red { background: #ffe4e8; color: #b9283d; }
 
-/* Phụ kiện */
-.g-accessories { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 460px)); gap: 20px; }
+/* Phụ kiện: 2 thẻ chia đều chiều ngang, cao bằng nhau (điện thoại: 1 cột) */
+.g-accessories { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
 .g-acc { padding: 18px; display: flex; align-items: center; gap: 14px; }
 .g-acc-icon {
   width: 72px; height: 72px; border-radius: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
   background: radial-gradient(circle at 40% 35%, #fff, var(--orange-soft));
 }
+.g-acc-icon img { width: 64px; height: 50px; object-fit: contain; }
 .g-acc-title { font-family: var(--display); font-size: 20px; line-height: 1.15; font-weight: 800; }
 .g-acc-text { font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.4; }
 .g-acc-price { font-family: var(--display); font-size: 18px; font-weight: 800; color: var(--ink); white-space: nowrap; padding: 4px 14px; border-radius: 14px; background: #fff; border: 2px solid var(--orange-line); box-shadow: 0 3px 0 var(--orange-line); }
+@media (max-width: 960px) {
+  .g-accessories { grid-template-columns: 1fr; }
+}
 
-/* Đặt trước */
-
-.g-preorder { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 40px; align-items: start; }
+/* Đặt trước: 2 cột bằng nhau (trái: tiêu đề + 2 gói, phải: form), cao bằng nhau */
+.g-preorder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: stretch; }
+.g-preorder-left .g-tiers { flex: 1; } /* cột trái thấp hơn thì 2 thẻ gói giãn xuống cho bằng form */
+.g-preorder > .g-form { justify-content: space-between; } /* form thấp hơn thì các ô giãn đều, không dồn khoảng trống ở đáy */
+.g-preorder > .g-done { justify-content: center; }
+.g-mascots { flex-wrap: wrap; }
+@media (max-width: 960px) {
+  .g-preorder { grid-template-columns: 1fr; }
+}
 .g-offers { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 18px; font-weight: 800; }
 .g-offers li { display: flex; align-items: center; gap: 12px; }
 .g-offers img { width: 40px; height: 40px; flex-shrink: 0; }
@@ -445,7 +455,7 @@ button.g-tier:focus-visible { outline: 3px solid var(--teal-deep); outline-offse
   .g-signup { padding: 24px; border-radius: 30px; }
   .g-mascot { width: 60px; height: 60px; }
   .g-mascot-74 { width: 56px; height: 56px; }
-  .g-preorder, .g-split, .g-features, .g-accessories, .g-problems { grid-template-columns: 1fr; }
+  .g-split, .g-features, .g-accessories, .g-problems { grid-template-columns: 1fr; }
   .g-form-grid { grid-template-columns: 1fr; }
   .g-tiers { grid-template-columns: 1fr; }
   .g-trial { flex-direction: column; align-items: flex-start; padding: 22px; }
@@ -453,7 +463,9 @@ button.g-tier:focus-visible { outline: 3px solid var(--teal-deep); outline-offse
   .g-signup .g-deco, #thu .g-deco { display: none; }
   .g-form-big { padding: 22px; }
   .g-sec-cta .g-signup { padding: 28px 22px; }
-  .g-acc { flex-wrap: wrap; }
+  .g-acc { flex-wrap: wrap; row-gap: 10px; }
+  .g-acc > .g-grow { flex: 1 1 calc(100% - 86px); min-width: 0; }
+  .g-acc-price { margin-left: 86px; }
   .g-plan-crown { width: 56px; height: 56px; }
 }
 

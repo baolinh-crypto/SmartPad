@@ -74,7 +74,7 @@ export const colors = {
 | Premium | **30.000đ/tháng** |
 | Vỏ đệm (5 mẫu) | **89.000đ/vỏ** |
 
-Phụ kiện bán kèm: **chỉ có vỏ đệm thay thế**. Không bán bộ sạc hay dây đai.
+Phụ kiện bán kèm: vỏ đệm thay thế (89.000đ) và bộ pin kèm mạch sạc (149.000đ). Không bán dây đai.
 
 **Early Bird – đăng ký trước tháng 8/2027.** Chỉ có **2 gói**, khách chọn 1:
 
