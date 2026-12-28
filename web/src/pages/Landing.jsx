@@ -17,7 +17,7 @@ const FEATURES = [
   { icon: "deco-heart.svg", title: "Báo bố mẹ đúng lúc", text: "Bố mẹ chỉ nhận thông báo khi con vẫn ngồi lệch sau 3 lần nhắc, không bị làm phiền liên tục." },
   { icon: "deco-bubble.svg", title: "Theo dõi giờ học", text: "App ghi lại mỗi ngày con đã ngồi học bao lâu." },
   { icon: "deco-leaf.svg", title: "Nhắc nghỉ giải lao", text: "Học liên tục 45 phút, đệm nhắc con đứng dậy nghỉ ngơi." },
-  { icon: "deco-star.svg", title: "Sao và huy hiệu", text: "Ngồi đúng được sao, đủ sao mở mẫu vỏ đệm mới. Con thấy vui như chơi game." },
+  { icon: "deco-star.svg", title: "Sao và huy hiệu", text: "Ngồi đúng được sao, đủ sao mở huy hiệu mới. Con thấy vui như chơi game." },
   { icon: "mascot-robo-bip.svg", title: "Phân tích sức khỏe bằng AI", text: "AI đọc thói quen ngồi của con và gợi ý cách ngồi tốt hơn mỗi tuần.", premium: true },
 ];
 
@@ -750,7 +750,7 @@ export default function Landing() {
             tag="HÌNH ẢNH SẢN PHẨM"
             tagClass="g-tag-white"
             title="Bộ sưu tập vỏ đệm – đa phong cách, đúng sở thích"
-            text="Vỏ đệm tháo rời bằng khóa kéo. Đổi mẫu vỏ là giao diện app đổi màu theo. Con tích sao để mở thêm mẫu mới trong app."
+            text="Vỏ đệm tháo rời bằng khóa kéo."
           />
           <div className="g-row g-gap12">
             {PERKS.map(([icon, t]) => (
