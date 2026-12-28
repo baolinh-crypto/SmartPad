@@ -11,8 +11,6 @@ const MENU = [
   { to: "/admin/events", label: "Nhật ký sự kiện" },
   { to: "/admin/preorders", label: "Đặt trước" },
   { to: "/admin/trial", label: "Đăng ký dùng thử" },
-  { to: "/admin/signups", label: "Đăng ký (form cũ)" },
-  { to: "/admin/survey", label: "Khảo sát" },
   { to: "/admin/partners", label: "Đối tác & tích hợp" },
 ];
 

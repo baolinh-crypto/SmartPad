@@ -9,10 +9,8 @@ const Overview = lazy(() => import("./pages/admin/Overview.jsx"));
 const Accounts = lazy(() => import("./pages/admin/Accounts.jsx"));
 const Devices = lazy(() => import("./pages/admin/Devices.jsx"));
 const Events = lazy(() => import("./pages/admin/Events.jsx"));
-const Signups = lazy(() => import("./pages/admin/Signups.jsx"));
 const Preorders = lazy(() => import("./pages/admin/Preorders.jsx"));
 const TrialSignups = lazy(() => import("./pages/admin/TrialSignups.jsx"));
-const Survey = lazy(() => import("./pages/admin/Survey.jsx"));
 const Partners = lazy(() => import("./pages/admin/Partners.jsx"));
 
 export default function App() {
@@ -29,8 +27,6 @@ export default function App() {
           <Route path="events" element={<Events />} />
           <Route path="preorders" element={<Preorders />} />
           <Route path="trial" element={<TrialSignups />} />
-          <Route path="signups" element={<Signups />} />
-          <Route path="survey" element={<Survey />} />
           <Route path="partners" element={<Partners />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
